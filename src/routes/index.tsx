@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { Analytics } from '@vercel/analytics/next';
 import hero from "@/assets/hero.jpg";
 import education from "@/assets/education.jpg";
 import environment from "@/assets/environment.jpg";
@@ -455,6 +456,8 @@ function Index() {
       </section>
 
       <SiteFooter />
+      <Analytics />
     </div>
+    
   );
 }
