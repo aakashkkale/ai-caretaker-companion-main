@@ -16,6 +16,10 @@ import {
 
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import anamLogo from "@/assets/patrons/adam_pt.png";
+import matajiLogo from "@/assets/patrons/mataji_pt.png";
+import yashLogo from "@/assets/patrons/yash_computer_ed_pt.png";
+import solarProposalPdf from "@/assets/pdf/solar_project_csr_proposal.pdf";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,6 +45,21 @@ const areas = [
 const ideas = [
   { tag: "Environment / Education", title: "A solar proposal for shared spaces", text: "The proposal lists a Free Solar Project to School, College & Hospital under CSR Activities." },
   { tag: "Health", title: "A cancer-centre support proposal", text: "The proposal lists Cancer Centre (Food & Accommodation Free for Patients)." },
+];
+
+const patronLogos = [
+  {
+    name: "Yash Computer Education",
+    image: yashLogo,
+  },
+  {
+    name: "Anam Enterprises",
+    image: anamLogo,
+  },
+  {
+    name: "Mataji Milk Centre",
+    image: matajiLogo,
+  },
 ];
 
 function Gallery({ items }: { items: string[] }) {
@@ -121,31 +140,22 @@ function Index() {
     <div className="patron-marquee h-[380px] overflow-hidden">
       <div className="patron-marquee-track">
 
-        {[1, 2].map((repeat) => (
-          <div key={repeat} className="flex flex-col gap-4 pb-4">
-            <div className="w-full overflow-hidden rounded-md border border-border bg-card p-2">
-              <img
-                src="src\assets\patrons\yash_computer_ed_pt.png"
-                alt="Yash Computer Education"
-                className="max-h-full max-w-full object-contain"
-              />
-            </div>
-            <div className="w-full overflow-hidden rounded-md border border-border bg-card p-2">
-              <img
-                src="src/assets/patrons/adam_pt.png"
-                alt="Anam Enterprises"
-                className="max-h-full max-w-full object-contain"
-              />
-            </div>
-           <div className="w-full overflow-hidden rounded-md border border-border bg-card p-2">
-              <img
-                src="src\assets\patrons\mataji_pt.png"
-                alt="Mataji Milk Centre"
-                className="max-h-full max-w-full object-contain"
-              />
-            </div>
-          </div>
-        ))}
+{[1, 2].map((repeat) => (
+  <div key={repeat} className="flex flex-col gap-5 pb-5">
+    {patronLogos.map((patron) => (
+      <div
+        key={`${repeat}-${patron.name}`}
+        className="w-full overflow-hidden rounded-md border border-border bg-card p-2"
+      >
+        <img
+          src={patron.image}
+          alt={patron.name}
+          className="block h-auto w-full object-contain"
+        />
+      </div>
+    ))}
+  </div>
+))}
 
       </div>
     </div>
@@ -223,7 +233,7 @@ function Index() {
               <p className={`${eyebrow} text-primary`}>{i.tag}</p>
               <h3 className="mt-4 text-2xl font-semibold text-primary">{i.title}</h3>
               <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">{i.text}</p>
-              <a href="src\assets\pdf\solar_project_csr_proposal.pdf" target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-[13px] font-semibold text-primary">Info about this proposal ↗</a>
+              <a  href={solarProposalPdf} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-[13px] font-semibold text-primary">Info about this proposal ↗</a>
             </article>
           ))}
         </div>
