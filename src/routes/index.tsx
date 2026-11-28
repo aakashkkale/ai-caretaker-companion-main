@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { Analytics } from '@vercel/analytics/next';
+import { Analytics } from '@vercel/analytics/react';
 import hero from "@/assets/hero.jpg";
 import education from "@/assets/education.jpg";
 import environment from "@/assets/environment.jpg";
