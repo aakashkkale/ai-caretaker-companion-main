@@ -73,7 +73,7 @@ export function SiteFooter() {
         </div>
         <div className="mt-10 space-y-8 border-t border-border pt-8">
           <p>Historical registration as shown: Reg. No. F 38629 &amp; Reg. No. MAH/Mum/855/09 GBBSD | 80G &amp; 12AA Reg No. 42990. Current registration and tax status must be verified; no current tax deduction eligibility is asserted.</p>
-          <p>Representative photography is illustrative, not documentation of AAI beneficiaries or events. Contact details to be reconfirmed before launch.</p>
+          <p>© 2026 AAI Caretaker.<br></br>Designed & Developed by TTM</p>
         </div>
       </div>
     </footer>
