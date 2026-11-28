@@ -112,12 +112,11 @@ function Index() {
               <div className="p-6">
                 <h3 className="text-[22px] font-medium text-primary">{a.title}</h3>
                 <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">{a.text}</p>
-                <a href="#" className="mt-4 inline-block text-[13px] font-semibold text-primary">{a.link} →</a>
               </div>
             </article>
           ))}
         </div>
-        <a href="#" className={`${btnOutline} mt-8 text-[13px]`}>Explore all programs →</a>
+        <a href="/programs" className={`${btnOutline} mt-8 text-[13px]`}>Explore all programs →</a>
       </section>
 
       <section className="bg-forest text-primary-foreground">
@@ -132,7 +131,7 @@ function Index() {
             <p className="mt-6 text-[15px] leading-relaxed text-primary-foreground/85">
               AAI is Marathi for ‘Mother’. Caretaker means ‘Guardian’. Together, they capture the spirit of a mother caring for the universe.
             </p>
-            <a href="#" className="mt-6 inline-flex rounded-[3px] border border-primary-foreground/70 px-4 py-2.5 text-[13px] font-semibold hover:bg-primary-foreground/10">Meet AAI Caretaker →</a>
+            <a href="/about" className="mt-6 inline-flex rounded-[3px] border border-primary-foreground/70 px-4 py-2.5 text-[13px] font-semibold hover:bg-primary-foreground/10">Meet AAI Caretaker →</a>
           </div>
         </div>
       </section>
@@ -162,7 +161,7 @@ function Index() {
             <p className={`${eyebrow} text-gold`}>Make room for care</p>
             <h2 className="mt-5 text-4xl font-semibold leading-[1.2]">Your time. Your skills. A place to begin.</h2>
             <p className="mt-6 text-[13px] leading-relaxed text-primary-foreground/85">Tell us what you care about. Info about volunteering in education, environment or health.</p>
-            <a href="#" className="mt-6 inline-flex rounded-[3px] bg-gold px-4 py-2.5 text-[13px] font-semibold text-forest">Get involved →</a>
+            <a href="/contact" className="mt-6 inline-flex rounded-[3px] bg-gold px-4 py-2.5 text-[13px] font-semibold text-forest">Get involved →</a>
           </div>
           <form onSubmit={(e) => e.preventDefault()}>
             <h3 className="text-xl font-medium">Stay connected</h3>
