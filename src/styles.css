@@ -184,3 +184,39 @@
 .animate-marquee-right:hover {
   animation-play-state: paused;
 }
+
+.patron-marquee {
+  position: relative;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 8%,
+    black 88%,
+    transparent
+  );
+}
+
+.patron-marquee-track {
+  display: flex;
+  flex-direction: column;
+  animation: patron-scroll-up 14s linear infinite;
+}
+
+.patron-marquee:hover .patron-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes patron-scroll-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .patron-marquee-track {
+    animation: none;
+  }
+}

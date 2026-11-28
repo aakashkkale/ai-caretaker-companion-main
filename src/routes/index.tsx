@@ -6,6 +6,16 @@ import environment from "@/assets/environment.jpg";
 import health from "@/assets/health.jpg";
 import lane from "@/assets/lane.jpg";
 import { SiteHeader, SiteFooter, wrap, eyebrow, btnPrimary, btnOutline } from "@/components/site-chrome";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui/card";
+
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -93,6 +103,56 @@ function Index() {
         </div>
       </section>
 
+<section className={`${wrap} py-16`}>
+  <div className="grid items-center gap-10 md:grid-cols-2">
+    <div>
+      <p className={`${eyebrow} text-primary`}>
+        With gratitude
+      </p>
+      <h1 className="mt-6 text-5xl font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[52px]">
+        Our Patrons.
+      </h1>
+      <p className="mt-6 max-w-lg text-[15px] leading-relaxed text-muted-foreground">
+        A heartfelt thank you to those who make our mission possible.
+      </p>
+    </div>
+
+    {/* Right: Vertical logo marquee */}
+    <div className="patron-marquee h-[380px] overflow-hidden">
+      <div className="patron-marquee-track">
+
+        {[1, 2].map((repeat) => (
+          <div key={repeat} className="flex flex-col gap-4 pb-4">
+            <div className="w-full overflow-hidden rounded-md border border-border bg-card p-2">
+              <img
+                src="src\assets\patrons\yash_computer_ed_pt.png"
+                alt="Yash Computer Education"
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <div className="w-full overflow-hidden rounded-md border border-border bg-card p-2">
+              <img
+                src="src/assets/patrons/adam_pt.png"
+                alt="Anam Enterprises"
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+           <div className="w-full overflow-hidden rounded-md border border-border bg-card p-2">
+              <img
+                src="src\assets\patrons\mataji_pt.png"
+                alt="Mataji Milk Centre"
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+          </div>
+        ))}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
       <section className="bg-forest text-primary-foreground">
         <div className="py-3">
           <Gallery
@@ -119,22 +179,41 @@ function Index() {
         <a href="/programs" className={`${btnOutline} mt-8 text-[13px]`}>Explore all programs →</a>
       </section>
 
-      <section className="bg-forest text-primary-foreground">
-        <div className={`${wrap} grid items-start gap-12 py-16 md:grid-cols-2`}>
-          <figure>
-            <img src={lane} alt="A leafy lane in Chembur" loading="lazy" className="aspect-[490/366] w-full rounded-md object-cover" />
-            <figcaption className="mt-4 text-[13px] text-primary-foreground/85">A sense of place. Illustrative photograph.</figcaption>
-          </figure>
-          <div className="pt-5">
-            <p className={`${eyebrow} text-gold`}>The story behind our name</p>
-            <h2 className="mt-5 text-4xl font-semibold leading-[1.2]">Care begins<br />Close to home.</h2>
-            <p className="mt-6 text-[15px] leading-relaxed text-primary-foreground/85">
-              AAI is Marathi for ‘Mother’. Caretaker means ‘Guardian’. Together, they capture the spirit of a mother caring for the universe.
-            </p>
-            <a href="/about" className="mt-6 inline-flex rounded-[3px] border border-primary-foreground/70 px-4 py-2.5 text-[13px] font-semibold hover:bg-primary-foreground/10">Meet AAI Caretaker →</a>
-          </div>
-        </div>
-      </section>
+<section className="bg-forest text-primary-foreground">
+  <div className={`${wrap} grid items-stretch gap-12 py-8 md:grid-cols-2`}>
+    <div className="overflow-hidden rounded-md border border-primary-foreground/20">
+      <div className="aspect-video w-full">
+        <iframe
+          className="h-full w-full"
+          src="https://www.youtube.com/embed/QT_0SZYLFV0?start=1"
+          title="AAI Caretaker NGO - Project Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerPolicy="strict-origin-when-cross-origin"
+          allowFullScreen
+        />
+      </div>
+    </div>
+
+    <div className="flex flex-col justify-center gap-5 rounded-md border-l-4 border-gold bg-primary-foreground/5 px-7 py-6 md:px-8">
+
+      <p className="font-display text-[17px] font-semibold italic leading-relaxed text-primary-foreground">
+        "Three things cannot be long hidden: the sun, the moon, and the truth."
+        <span className="not-italic text-gold"> – Buddha</span>
+      </p>
+
+      <p className="font-display text-[17px] font-semibold italic leading-relaxed text-primary-foreground">
+        "Only one person in a million becomes enlightened without a teacher's help."
+        <span className="not-italic text-gold"> – Bodhidharma</span>
+      </p>
+
+      <p className="font-display text-[17px] font-semibold italic leading-relaxed text-primary-foreground">
+        "If you don't build your dream, someone else will hire you to help them build theirs."
+        <span className="not-italic text-gold"> – Dhirubhai Ambani</span>
+      </p>
+
+    </div>
+  </div>
+</section>
 
       <section className={`${wrap} py-16`}>
         <h2 className="text-4xl font-semibold text-primary">Ideas for the road ahead.</h2>
@@ -144,16 +223,204 @@ function Index() {
               <p className={`${eyebrow} text-primary`}>{i.tag}</p>
               <h3 className="mt-4 text-2xl font-semibold text-primary">{i.title}</h3>
               <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">{i.text}</p>
-              <div className="mt-5 bg-secondary px-2.5 py-1.5 text-[13px] text-muted-foreground">Proposed initiative · Dates to confirm</div>
-              <a href="#" className="mt-5 inline-block text-[13px] font-semibold text-primary">Info about this proposal ↗</a>
+              <a href="src\assets\pdf\solar_project_csr_proposal.pdf" target="_blank" rel="noopener noreferrer" className="mt-5 inline-block text-[13px] font-semibold text-primary">Info about this proposal ↗</a>
             </article>
           ))}
         </div>
-        <a href="#" className="mt-9 inline-block text-[13px] font-semibold text-primary">Explore stories and project information →</a>
-        <div className="mt-5 rounded-md border-l-4 border-gold bg-secondary px-6 py-5 text-[14px] leading-relaxed text-foreground">
+
+      </section>
+
+
+{/* Affiliations & Resources */}
+<section className={`${wrap} py-5`}>
+
+  {/* Section Heading */}
+  <div className="mb-9">
+    <p className={`${eyebrow} text-primary`}>
+      Our credentials & publications
+    </p>
+
+    <h2 className="mt-5 text-4xl font-semibold leading-[1.2] text-primary">
+      Affiliations & Resources.
+    </h2>
+
+    <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted-foreground">
+      Explore our institutional affiliations, registrations,
+      research and published work.
+    </p>
+  </div>
+
+  <div className="grid items-stretch gap-6 lg:grid-cols-2">
+
+    {/* Affiliations & Registrations */}
+    <Card className="rounded-md border-border bg-card shadow-none">
+      <CardHeader className="pb-4">
+        <div className="flex items-center justify-between gap-3">
+          <CardTitle className="font-display text-2xl font-semibold text-primary">
+            Affiliations & Registrations
+          </CardTitle>
+
+          <Badge variant="secondary">7 Affiliations</Badge>
+        </div>
+
+        <CardDescription className="text-[13px]">
+          Our institutional affiliations and registrations.
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent className="space-y-0">
+
+        {[
+          {
+            title: "Government Revenue & Forest Dept.",
+            description: "Land Sanction Order · Reg. No. F-38629",
+            href: "https://www.aaicaretaker.in/images/government_land_affiliation_doc.jpg",
+          },
+          {
+            title: "Central Social Welfare Board",
+            description: "NGO ID: MH/00021912",
+            href: "https://cswb.gov.in/",
+          },
+          {
+            title: "Guidestar India",
+            description: "Registered NGO",
+            href: "https://www.guidestarindia.org/Login.aspx",
+          },
+          {
+            title: "Karmayog",
+            description: "Registered NGO",
+            href: "https://karmayog.org/ngo/aaicaretaker",
+          },
+          {
+            title: "India.gov.in Portal",
+            description: "Registered with India.gov.in",
+            href: "https://www.ngo.india.gov.in/",
+          },
+          {
+            title: "YSA (Youth Serve America)",
+            description: "GYSD Community Partners",
+            href: "https://ysa.org/about/partners/  ",
+          },
+          {
+            title: "Google",
+            description: "Registered with Google",
+            href: "https://get.google.com/albumarchive/pwa/aaicaretaker",
+          },
+        ].map((item, index) => (
+          <div key={item.title}>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block rounded-sm py-3.5 transition-colors hover:bg-secondary/50"
+            >
+              <div className="flex items-start gap-3 px-2">
+                <div className="mt-1.5 size-2 shrink-0 rounded-full bg-gold" />
+
+                <div>
+                  <h3 className="text-[14px] font-semibold text-primary transition-colors group-hover:underline group-hover:underline-offset-4">
+                    {item.title}
+                    <span className="ml-1 text-xs">↗</span>
+                  </h3>
+
+                  <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            </a>
+
+            {index !== 6 && <Separator />}
+          </div>
+        ))}
+
+      </CardContent>
+    </Card>
+
+    {/* Articles & Editorials */}
+    <Card className="rounded-md border-border bg-card shadow-none">
+      <CardHeader className="pb-4">
+        <div className="flex items-center justify-between gap-3">
+          <CardTitle className="font-display text-2xl font-semibold text-primary">
+            Articles & Editorials
+          </CardTitle>
+
+          <Badge variant="secondary">5 Publications</Badge>
+        </div>
+
+        <CardDescription className="text-[13px]">
+          Research, case studies and published material.
+        </CardDescription>
+      </CardHeader>
+
+      <CardContent className="space-y-0">
+
+        {[
+          {
+            title: "NGT Pune Case Study – Page 100",
+            description: "Title, Abstract & Introduction",
+            href: "REPLACE_WITH_PAGE_100_LINK",
+          },
+          {
+            title: "NGT Pune Case Study – Page 101",
+            description: "CTS 200 Chembur & SRA Investigation",
+            href: "REPLACE_WITH_PAGE_101_LINK",
+          },
+          {
+            title: "NGT Pune Case Study – Page 102",
+            description: "Rs. 82 Crore Penalty & Lokayukta Case",
+            href: "REPLACE_WITH_PAGE_102_LINK",
+          },
+          {
+            title: "NGT Pune Case Study – Page 104",
+            description: "MHADA & MCGM Official Notice Document",
+            href: "REPLACE_WITH_PAGE_104_LINK",
+          },
+          {
+            title: "NGT Pune Case Study – Full Page",
+            description: "Page 100 Environmental Governance Paper",
+            href: "REPLACE_WITH_ENVIRONMENTAL_PAPER_LINK",
+          },
+        ].map((item, index) => (
+          <div key={item.title}>
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block rounded-sm py-4 transition-colors hover:bg-secondary/50"
+            >
+              <div className="flex items-start gap-3 px-2">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-secondary text-[12px] font-semibold text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-[14px] font-semibold text-primary transition-colors group-hover:underline group-hover:underline-offset-4">
+                    {item.title}
+                    <span className="ml-1 text-xs">↗</span>
+                  </h3>
+
+                  <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            </a>
+
+            {index !== 4 && <Separator />}
+          </div>
+        ))}
+
+      </CardContent>
+    </Card>
+
+  </div>
+            <div className="mt-5 rounded-md border-l-4 border-gold bg-secondary px-6 py-5 text-[14px] leading-relaxed text-foreground">
           <span className="font-semibold">Official Website Notice:</span> Our official web site is www.aaicaretaker.in. (Please note that the previous website www.aaicaretaker.org.in is no longer active).
         </div>
-      </section>
+</section>
+
+
 
       <section className="bg-forest text-primary-foreground">
         <div className={`${wrap} grid gap-12 py-20 md:grid-cols-2`}>

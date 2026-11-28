@@ -106,7 +106,7 @@ function Programs() {
                 </li>
               ))}
             </ul>
-            <a href="#" className="mt-8 inline-flex items-center rounded-[3px] bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">{p.cta}</a>
+            <a href="src\assets\pdf\solar_project_csr_proposal.pdf" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center rounded-[3px] bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">{p.cta}</a>
           </article>
         ))}
       </div>
