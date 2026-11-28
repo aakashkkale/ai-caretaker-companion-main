@@ -146,7 +146,7 @@ function Index() {
               <h3 className="mt-4 text-2xl font-semibold text-primary">{i.title}</h3>
               <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">{i.text}</p>
               <div className="mt-5 bg-secondary px-2.5 py-1.5 text-[13px] text-muted-foreground">Proposed initiative · Dates to confirm</div>
-              <a href="#" className="mt-5 inline-block text-[13px] font-semibold text-primary">Ask about this proposal ↗</a>
+              <a href="#" className="mt-5 inline-block text-[13px] font-semibold text-primary">Info about this proposal ↗</a>
             </article>
           ))}
         </div>
@@ -161,7 +161,7 @@ function Index() {
           <div>
             <p className={`${eyebrow} text-gold`}>Make room for care</p>
             <h2 className="mt-5 text-4xl font-semibold leading-[1.2]">Your time. Your skills. A place to begin.</h2>
-            <p className="mt-6 text-[13px] leading-relaxed text-primary-foreground/85">Tell us what you care about. Ask about volunteering in education, environment or health.</p>
+            <p className="mt-6 text-[13px] leading-relaxed text-primary-foreground/85">Tell us what you care about. Info about volunteering in education, environment or health.</p>
             <a href="#" className="mt-6 inline-flex rounded-[3px] bg-gold px-4 py-2.5 text-[13px] font-semibold text-forest">Get involved →</a>
           </div>
           <form onSubmit={(e) => e.preventDefault()}>
