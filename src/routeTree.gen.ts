@@ -13,8 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DonateRouteImport } from './routes/donate'
+import { Route as DonorsRouteImport } from './routes/donors'
+import { Route as EventsRouteImport } from './routes/events'
 import { Route as ImpactRouteImport } from './routes/impact'
 import { Route as ProgramsRouteImport } from './routes/programs'
+import { Route as TrusteesRouteImport } from './routes/trustees'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -36,6 +39,16 @@ const DonateRoute = DonateRouteImport.update({
   path: '/donate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DonorsRoute = DonorsRouteImport.update({
+  id: '/donors',
+  path: '/donors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventsRoute = EventsRouteImport.update({
+  id: '/events',
+  path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ImpactRoute = ImpactRouteImport.update({
   id: '/impact',
   path: '/impact',
@@ -46,22 +59,33 @@ const ProgramsRoute = ProgramsRouteImport.update({
   path: '/programs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrusteesRoute = TrusteesRouteImport.update({
+  id: '/trustees',
+  path: '/trustees',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
+  '/donors': typeof DonorsRoute
+  '/events': typeof EventsRoute
   '/impact': typeof ImpactRoute
   '/programs': typeof ProgramsRoute
+  '/trustees': typeof TrusteesRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
+  '/donors': typeof DonorsRoute
+  '/events': typeof EventsRoute
   '/impact': typeof ImpactRoute
   '/programs': typeof ProgramsRoute
+  '/trustees': typeof TrusteesRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -69,22 +93,46 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
+  '/donors': typeof DonorsRoute
+  '/events': typeof EventsRoute
   '/impact': typeof ImpactRoute
   '/programs': typeof ProgramsRoute
+  '/trustees': typeof TrusteesRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/contact' | '/donate' | '/impact' | '/programs'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/donate'
+    | '/donors'
+    | '/events'
+    | '/impact'
+    | '/programs'
+    | '/trustees'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/donate' | '/impact' | '/programs'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/donate'
+    | '/donors'
+    | '/events'
+    | '/impact'
+    | '/programs'
+    | '/trustees'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/contact'
     | '/donate'
+    | '/donors'
+    | '/events'
     | '/impact'
     | '/programs'
+    | '/trustees'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -92,8 +140,11 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   DonateRoute: typeof DonateRoute
+  DonorsRoute: typeof DonorsRoute
+  EventsRoute: typeof EventsRoute
   ImpactRoute: typeof ImpactRoute
   ProgramsRoute: typeof ProgramsRoute
+  TrusteesRoute: typeof TrusteesRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -126,6 +177,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DonateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/donors': {
+      id: '/donors'
+      path: '/donors'
+      fullPath: '/donors'
+      preLoaderRoute: typeof DonorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/events': {
+      id: '/events'
+      path: '/events'
+      fullPath: '/events'
+      preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/impact': {
       id: '/impact'
       path: '/impact'
@@ -140,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trustees': {
+      id: '/trustees'
+      path: '/trustees'
+      fullPath: '/trustees'
+      preLoaderRoute: typeof TrusteesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -148,8 +220,11 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   DonateRoute: DonateRoute,
+  DonorsRoute: DonorsRoute,
+  EventsRoute: EventsRoute,
   ImpactRoute: ImpactRoute,
   ProgramsRoute: ProgramsRoute,
+  TrusteesRoute: TrusteesRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

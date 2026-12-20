@@ -227,7 +227,7 @@ function Index() {
 </section>
 
       <section className={`${wrap} py-16`}>
-        <h2 className="text-4xl font-semibold text-primary">Ideas for the road ahead.</h2>
+        <h2 className="text-4xl font-semibold text-primary">Upcoming events.</h2>
         <div className="mt-8 grid gap-5 md:grid-cols-2">
           {ideas.map((i) => (
             <article key={i.title} className="rounded-md border border-border bg-card p-7">
