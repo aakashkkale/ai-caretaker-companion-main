@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import {useRef, useState } from "react";
 import { Analytics } from '@vercel/analytics/react';
 import hero from "@/assets/hero.jpg";
-import education from "@/assets/education.jpg";
-import environment from "@/assets/environment.jpg";
-import health from "@/assets/health.jpg";
-import lane from "@/assets/lane.jpg";
+import plantation from "@/assets/objectives/Plantation.jpg";
+import medical1 from "@/assets/objectives/Medical1.jpg";
+import comp from "@/assets/objectives/Compedu.jpg";
+import community from "@/assets/objectives/Community.jpg";
+import playground from "@/assets/objectives/Playground.jpg";
+import civic from "@/assets/objectives/Civic.jpg";
 import { SiteHeader, SiteFooter, wrap, eyebrow, btnPrimary, btnOutline } from "@/components/site-chrome";
 import {
   Card,
@@ -37,11 +39,40 @@ export const Route = createFileRoute("/")({
 });
 
 
+
 const areas = [
-  { title: "Education", img: education, text: "Computer education programs, digital literacy, and educational aid for children, women, and men.", link: "Explore education" },
-  { title: "Environment", img: environment, text: "A mandate to protect and promote the environment we share.", link: "Explore environment" },
-  { title: "Health", img: health, text: "Keeping care for people at the heart of our community purpose.", link: "Explore health" },
+  {
+    title: "Plantation",
+    img: plantation,
+    text: "Promoting greenery, tree plantation and environmental awareness to build a healthier environment.",
+  },
+  {
+    title: "Computer Education",
+    img: comp,
+    text: "Providing computer education and digital literacy opportunities for children, women and communities.",
+  },
+  {
+    title: "Community Centres",
+    img: community,
+    text: "Developing community spaces that encourage learning, participation and social welfare.",
+  },
+  {
+    title: "Medical Assistance",
+    img: medical1,
+    text: "Supporting access to healthcare and medical assistance for individuals and families in need.",
+  },
+  {
+    title: "Playgrounds",
+    img: playground,
+    text: "Encouraging outdoor activities, recreation and accessible playground spaces for children.",
+  },
+  {
+    title: "Better Civic Facilities",
+    img: civic,
+    text: "Supporting better neighbourhood infrastructure and civic facilities for improved community living.",
+  },
 ];
+
 
 const ideas = [
   { tag: "Environment / Education", title: "A solar proposal for shared spaces", text: "The proposal lists a Free Solar Project to School, College & Hospital under CSR Activities." },
@@ -63,28 +94,132 @@ const patronLogos = [
   },
 ];
 
-function Gallery({ items }: { items: string[] }) {
+
+// Automatically import all images from src/assets/index/
+const indexImages = import.meta.glob(
+  "/src/assets/index/*.{jpg,jpeg,png}",
+  {
+    eager: true,
+    import: "default",
+  }
+) as Record<string, string>;
+
+// Sort images naturally by filename
+const galleryItems = Object.entries(indexImages)
+  .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+  .map(([path, src]) => ({
+    src,
+    label: path.split("/").pop()?.replace(/\.[^/.]+$/, "") ?? "Gallery image",
+  }));
+
+function Gallery() {
   return (
     <div className="overflow-hidden py-3">
       <div className="flex w-max animate-marquee-right gap-5">
-        {[...items, ...items].map((label, index) => (
+        {[...galleryItems, ...galleryItems].map((item, index) => (
           <figure
-            key={`${label}-${index}`}
-            className="w-[350px] shrink-0 rounded-md border border-border bg-card p-3"
+            key={`${item.label}-${index}`}
+            className="w-[350px] shrink-0 overflow-hidden rounded-md border border-border bg-card p-3"
           >
-            <div className="flex aspect-[4/3] items-center justify-center rounded-[3px] bg-secondary px-4 text-center text-[13px] text-muted-foreground">
-              Photo to come
-            </div>
-
-            <figcaption className="mt-3 text-[13px] text-muted-foreground">
-              {label}
-            </figcaption>
+            <img
+              src={item.src}
+              alt={`AAI Caretaker activity - ${item.label}`}
+              loading="lazy"
+              className="aspect-[4/3] w-full rounded-[3px] object-cover"
+            />
           </figure>
         ))}
       </div>
     </div>
   );
 }
+
+
+function ObjectivesCarousel() {
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const moveCarousel = (direction: number) => {
+    const container = carouselRef.current;
+    if (!container) return;
+
+    const card = container.querySelector("article");
+    if (!card) return;
+
+    const gap = 20;
+    const distance = card.getBoundingClientRect().width + gap;
+
+    container.scrollBy({
+      left: direction * distance,
+      behavior: "smooth",
+    });
+  };
+
+  return (
+    <div className="relative">
+
+      {/* Carousel */}
+      <div
+        ref={carouselRef}
+        className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4
+        [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {areas.map((a) => (
+          <article
+            key={a.title}
+            className="w-[85%] shrink-0 snap-start overflow-hidden rounded-md bg-card
+            transition-all duration-300 hover:-translate-y-1 hover:shadow-md
+            sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
+          >
+            <img
+              src={a.img}
+              alt={a.title}
+              loading="lazy"
+              className="aspect-[330/220] w-full object-cover"
+            />
+
+            <div className="p-6">
+              <h3 className="text-[22px] font-medium text-primary">
+                {a.title}
+              </h3>
+
+              <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
+                {a.text}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      {/* Navigation Arrows */}
+      <div className="mt-6 flex items-center justify-end gap-3">
+
+        <button
+          type="button"
+          onClick={() => moveCarousel(-1)}
+          aria-label="Previous objectives"
+          className="flex size-11 items-center justify-center rounded-full
+          border border-border bg-card text-primary transition-colors
+          hover:bg-primary hover:text-primary-foreground"
+        >
+          <span className="text-xl">←</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => moveCarousel(1)}
+          aria-label="Next objectives"
+          className="flex size-11 items-center justify-center rounded-full
+          border border-border bg-card text-primary transition-colors
+          hover:bg-primary hover:text-primary-foreground"
+        >
+          <span className="text-xl">→</span>
+        </button>
+
+      </div>
+    </div>
+  );
+}
+
 
 function Index() {
   const [agree, setAgree] = useState(false);
@@ -95,7 +230,7 @@ function Index() {
       <section className={`${wrap} grid items-start gap-12 py-16 md:grid-cols-2 md:py-[70px]`}>
         <div className="pt-6">
           <p className={`${eyebrow} text-primary`}>INTRODUCTION.</p>
-          <p className="mt-6 font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[28px]">
+          <p className="mt-6 font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[30.5px]">
             AAI is a Marathi word which means "Mother", and Caretaker means a "Guardian" — a word that captures a Mother's Spirit who takes care of the entire universe.
           </p>
           <p className="mt-6 text-[17px] leading-relaxed text-muted-foreground">
@@ -167,87 +302,40 @@ function Index() {
 */}
 
 
-{/* Patron Recognition Section */}
-<section className={`${wrap} py-20 `}>
-
-  {/* Section Introduction */}
-  <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-    <div>
-      <p className={`${eyebrow} text-primary`}>
-        WITH GRATITUDE.
-      </p>
-
-      <h2 className="mt-5 text-4xl font-semibold leading-[1.15] tracking-[-0.02em] text-primary md:text-[48px]">
-        Our Patrons.
-      </h2>
-
-      <p className="mt-5 max-w-[620px] text-[15px] leading-relaxed text-muted-foreground">
-       A heartfelt thank you to those who make our mission possible.
-      </p>
-    </div>
+<section className="bg-forest text-primary-foreground">
+  <div className="py-3">
+    <Gallery />
   </div>
-  
-{/* Patron Cards */}
-<div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ">
-
-  {patronLogos.map((patron) => (
-    <article
-      key={patron.name}
-      className="overflow-hidden rounded-md bg-card
-      transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-      
-    >
-      <div className="flex aspect-[330/220] w-full items-center justify-center bg-secondary/30">
-        <img
-          src={patron.image}
-          alt={patron.name}
-          loading="lazy"
-          className="h-full w-full object-contain"
-        />
-      </div>
-
-      <div className="p-6">
-        <h3 className="text-[22px] font-medium text-primary">
-          {patron.name}
-        </h3>
-      </div>
-    </article>
-  ))}
-
-</div>
-
 </section>
 
 
+<section className={`${wrap} py-20`}>
+  <p className={`${eyebrow} text-primary`}>
+    OUR OBJECTIVES.
+  </p>
 
+  <div className="mt-5 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+    <div>
+      <h2 className="text-4xl font-semibold leading-[1.2] text-primary">
+        Six objectives.<br />
+        One shared purpose.
+      </h2>
 
+      <p className="mt-6 text-[15px] text-muted-foreground">
+        Six objectives shape AAI Caretaker’s founding mandate.
+      </p>
+    </div>
 
-      <section className="bg-forest text-primary-foreground">
-        <div className="py-3">
-          <Gallery
-            items={["Pic 1", "Pic 2", "Pic 3", "Pic 4", "Pic 5", "Pic 6"]}
-          />
-        </div>
-      </section>
+    <p className="text-[13px] text-muted-foreground">
+      <a href="/about">Explore all aims & objectives →</a>
+    </p>
+  </div>
 
-      <section className={`${wrap} py-20`}>
-        <p className={`${eyebrow} text-primary`}>What we do</p>
-        <h2 className="mt-5 text-4xl font-semibold leading-[1.2] text-primary">Three connected areas.<br />One spirit of care.</h2>
-        <p className="mt-6 text-[15px] text-muted-foreground">Education, environment and health shape AAI Caretaker’s founding mandate.</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {areas.map((a) => (
-            <article key={a.title} className="overflow-hidden rounded-md bg-card
-            transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-              <img src={a.img} alt={a.title} loading="lazy" className="aspect-[330/220] w-full object-cover" />
-              <div className="p-6">
-                <h3 className="text-[22px] font-medium text-primary">{a.title}</h3>
-                <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">{a.text}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-        <a href="/programs" className={`${btnOutline} mt-8 text-[13px]`}>Explore all programs →</a>
-      </section>
+  <div className="mt-8">
+    <ObjectivesCarousel />
+  </div>
+</section>
+
 
 <section className="bg-forest text-primary-foreground">
   <div className={`${wrap} grid items-stretch gap-12 py-8 md:grid-cols-2`}>
@@ -491,6 +579,56 @@ function Index() {
 </section>
 
 
+{/* Patron Recognition Section */}
+<section className={`${wrap} py-5 `}>
+
+  {/* Section Introduction */}
+  <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+    <div>
+      <p className={`${eyebrow} text-primary`}>
+        WITH GRATITUDE.
+      </p>
+
+      <h2 className="mt-5 text-4xl font-semibold leading-[1.15] tracking-[-0.02em] text-primary md:text-[48px]">
+        Our Patrons.
+      </h2>
+
+      <p className="mt-5 max-w-[620px] text-[15px] leading-relaxed text-muted-foreground">
+       A heartfelt thank you to those who make our mission possible.
+      </p>
+    </div>
+  </div>
+  
+{/* Patron Cards */}
+<div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ">
+
+  {patronLogos.map((patron) => (
+    <article
+      key={patron.name}
+      className="overflow-hidden rounded-md bg-card
+      transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+      
+    >
+      <div className="flex aspect-[330/220] w-full items-center justify-center bg-secondary/30">
+        <img
+          src={patron.image}
+          alt={patron.name}
+          loading="lazy"
+          className="h-full w-full object-contain"
+        />
+      </div>
+
+      <div className="p-6">
+        <h3 className="text-[22px] font-medium text-primary">
+          {patron.name}
+        </h3>
+      </div>
+    </article>
+  ))}
+
+</div>
+
+</section>
 
       <section className="bg-forest text-primary-foreground">
         <div className={`${wrap} grid gap-12 py-20 md:grid-cols-2`}>
@@ -500,17 +638,6 @@ function Index() {
             <p className="mt-6 text-[13px] leading-relaxed text-primary-foreground/85">Tell us what you care about. Info about volunteering in education, environment or health.</p>
             <a href="/contact" className="mt-6 inline-flex rounded-[3px] bg-gold px-4 py-2.5 text-[13px] font-semibold text-forest">Get involved →</a>
           </div>
-          <form onSubmit={(e) => e.preventDefault()}>
-            <h3 className="text-xl font-medium">Stay connected</h3>
-            <p className="mt-4 text-[13px] text-primary-foreground/85">Register interest in email updates. Newsletter availability is to confirm.</p>
-            <label htmlFor="email" className="mt-4 block text-[13px] font-semibold">Email address</label>
-            <input id="email" type="email" required placeholder="you@example.com" className="mt-2 w-full rounded-[3px] bg-card px-3 py-3 text-[13px] text-foreground outline-hidden" />
-            <label className="mt-4 flex items-center gap-2.5 text-[13px] text-primary-foreground/85">
-              <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} className="size-4 accent-gold" />
-              I agree to be contacted about AAI Caretaker updates.
-            </label>
-            <button type="submit" className="mt-4 rounded-[3px] bg-gold px-4 py-2.5 text-[13px] font-semibold text-forest">Register interest</button>
-          </form>
         </div>
       </section>
 
