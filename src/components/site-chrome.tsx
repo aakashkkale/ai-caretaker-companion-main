@@ -20,21 +20,37 @@ const nav = [
 const navCls = "text-foreground/80 hover:text-primary";
 const activeCls = "font-semibold text-primary underline underline-offset-4";
 
+
 export function SiteHeader() {
   const [organisationOpen, setOrganisationOpen] = useState(false);
+  const [workOpen, setWorkOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const organisationLinks = [
     { label: "Donors & Sponsors", to: "/donors" },
     { label: "Promoters & Trustees", to: "/trustees" },
   ];
 
+  const workLinks = [
+    { label: "Programs & Projects", to: "/programs" },
+    { label: "Events", to: "/events" },
+    { label: "Impact & Stories", to: "/impact" },
+  ];
+
+  const closeMobileMenu = () => {
+    setMobileMenuOpen(false);
+    setOrganisationOpen(false);
+    setWorkOpen(false);
+  };
+
   return (
     <header className="relative z-50 border-b border-border bg-background">
+      {/* Header top row */}
       <div
-        className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-5`}
+        className={`${wrap} flex items-center justify-between py-4 md:py-5`}
       >
         {/* Logo */}
-        <Link to="/" className="leading-tight">
+        <Link to="/" className="leading-tight" onClick={closeMobileMenu}>
           <div className="font-display text-[17px] font-semibold text-primary">
             AAI CARETAKER
           </div>
@@ -43,50 +59,57 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        {/* Navigation */}
-        <nav className="flex flex-wrap items-center gap-5 text-[14px]">
-          <Link
-            to="/"
-            className={navCls}
-            activeProps={{ className: activeCls }}
-            activeOptions={{ exact: true }}
-          >
+        {/* Desktop Navigation */}
+        <nav className="hidden items-center gap-5 text-[14px] md:flex">
+          <Link to="/" className={navCls} activeProps={{ className: activeCls }} activeOptions={{ exact: true }}>
             Home
           </Link>
 
-          <Link
-            to="/about"
-            className={navCls}
-            activeProps={{ className: activeCls }}
-          >
+          <Link to="/about" className={navCls} activeProps={{ className: activeCls }}>
             About Us
           </Link>
 
-          <Link
-            to="/programs"
-            className={navCls}
-            activeProps={{ className: activeCls }}
-          >
-            Programs / Projects
-          </Link>
+          {/* Work Dropdown */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setWorkOpen(!workOpen)}
+              aria-expanded={workOpen}
+              aria-haspopup="true"
+              className={`inline-flex items-center gap-1 ${navCls} ${
+                workOpen ? "text-primary" : ""
+              }`}
+            >
+              Our Work
+              <span
+                className={`text-[11px] transition-transform ${
+                  workOpen ? "rotate-180" : ""
+                }`}
+              >
+                ▼
+              </span>
+            </button>
 
-          <Link
-            to="/events"
-            className={navCls}
-            activeProps={{ className: activeCls }}
-          >
-            Events
-          </Link>
+            {workOpen && (
+              <div className="absolute left-0 top-full z-50 mt-3 w-56 rounded-md border border-border bg-card py-2 shadow-lg">
+                {workLinks.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setWorkOpen(false)}
+                    className="block px-4 py-2.5 text-[14px] text-foreground/80 hover:bg-secondary hover:text-primary"
+                    activeProps={{
+                      className: "bg-secondary font-semibold text-primary",
+                    }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
 
-          <Link
-            to="/impact"
-            className={navCls}
-            activeProps={{ className: activeCls }}
-          >
-            Impact / Stories
-          </Link>
-
-          {/* Our Organisation Dropdown */}
+          {/* Organisation Dropdown */}
           <div className="relative">
             <button
               type="button"
@@ -126,11 +149,7 @@ export function SiteHeader() {
             )}
           </div>
 
-          <Link
-            to="/contact"
-            className={navCls}
-            activeProps={{ className: activeCls }}
-          >
+          <Link to="/contact" className={navCls} activeProps={{ className: activeCls }}>
             Contact Us
           </Link>
 
@@ -138,10 +157,135 @@ export function SiteHeader() {
             Donate
           </Link>
         </nav>
+
+        {/* Mobile Hamburger Button */}
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border text-primary hover:bg-secondary md:hidden"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mobileMenuOpen}
+        >
+          {mobileMenuOpen ? (
+            <span className="text-2xl leading-none">×</span>
+          ) : (
+            <span className="text-2xl leading-none">☰</span>
+          )}
+        </button>
       </div>
+
+      {/* Mobile Navigation Panel */}
+      {mobileMenuOpen && (
+        <div className="border-t border-border bg-background md:hidden">
+          <nav className={`${wrap} flex flex-col gap-1 py-4 text-[15px]`}>
+            <Link
+              to="/"
+              onClick={closeMobileMenu}
+              className="rounded-md px-3 py-2.5 text-foreground/80 hover:bg-secondary hover:text-primary"
+              activeProps={{ className: "bg-secondary font-semibold text-primary" }}
+              activeOptions={{ exact: true }}
+            >
+              Home
+            </Link>
+
+            <Link
+              to="/about"
+              onClick={closeMobileMenu}
+              className="rounded-md px-3 py-2.5 text-foreground/80 hover:bg-secondary hover:text-primary"
+              activeProps={{ className: "bg-secondary font-semibold text-primary" }}
+            >
+              About Us
+            </Link>
+
+            <Link
+              to="/programs"
+              onClick={closeMobileMenu}
+              className="rounded-md px-3 py-2.5 text-foreground/80 hover:bg-secondary hover:text-primary"
+              activeProps={{ className: "bg-secondary font-semibold text-primary" }}
+            >
+              Programs / Projects
+            </Link>
+
+            <Link
+              to="/events"
+              onClick={closeMobileMenu}
+              className="rounded-md px-3 py-2.5 text-foreground/80 hover:bg-secondary hover:text-primary"
+              activeProps={{ className: "bg-secondary font-semibold text-primary" }}
+            >
+              Events
+            </Link>
+
+            <Link
+              to="/impact"
+              onClick={closeMobileMenu}
+              className="rounded-md px-3 py-2.5 text-foreground/80 hover:bg-secondary hover:text-primary"
+              activeProps={{ className: "bg-secondary font-semibold text-primary" }}
+            >
+              Impact / Stories
+            </Link>
+
+            {/* Mobile Organisation Dropdown */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setOrganisationOpen(!organisationOpen)}
+                aria-expanded={organisationOpen}
+                className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-foreground/80 hover:bg-secondary hover:text-primary"
+              >
+                Our Organisation
+                <span
+                  className={`text-[11px] transition-transform ${
+                    organisationOpen ? "rotate-180" : ""
+                  }`}
+                >
+                  ▼
+                </span>
+              </button>
+
+              {organisationOpen && (
+                <div className="ml-4 mt-1 flex flex-col border-l-2 border-sage pl-3">
+                  {organisationLinks.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={closeMobileMenu}
+                      className="rounded-md px-3 py-2.5 text-[14px] text-muted-foreground hover:bg-secondary hover:text-primary"
+                      activeProps={{
+                        className: "font-semibold text-primary",
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <Link
+              to="/contact"
+              onClick={closeMobileMenu}
+              className="rounded-md px-3 py-2.5 text-foreground/80 hover:bg-secondary hover:text-primary"
+              activeProps={{ className: "bg-secondary font-semibold text-primary" }}
+            >
+              Contact Us
+            </Link>
+
+            <div className="mt-2 px-3">
+              <Link
+                to="/donate"
+                onClick={closeMobileMenu}
+                className={`${btnPrimary} w-full justify-center`}
+              >
+                Donate
+              </Link>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
+
 
 export function SiteFooter() {
   return (

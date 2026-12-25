@@ -38,7 +38,7 @@ export const Route = createFileRoute("/")({
 
 
 const areas = [
-  { title: "Education", img: education, text: "Making education a shared priority. A founding focus of the trust’s work.", link: "Explore education" },
+  { title: "Education", img: education, text: "Computer education programs, digital literacy, and educational aid for children, women, and men.", link: "Explore education" },
   { title: "Environment", img: environment, text: "A mandate to protect and promote the environment we share.", link: "Explore environment" },
   { title: "Health", img: health, text: "Keeping care for people at the heart of our community purpose.", link: "Explore health" },
 ];
@@ -94,17 +94,16 @@ function Index() {
 
       <section className={`${wrap} grid items-start gap-12 py-16 md:grid-cols-2 md:py-[70px]`}>
         <div className="pt-6">
-          <p className={`${eyebrow} text-primary`}>Rooted in Chembur. Open to care.</p>
-          <h1 className="mt-6 text-5xl font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[52px]">
-            Care for people.<br />Care for our<br />shared future.
-          </h1>
-          <p className="mt-6 max-w-[470px] text-[17px] leading-relaxed text-muted-foreground">
-            AAI Caretaker is a community non-profit in Mumbai, protecting and promoting education, environment and health since 2009.
+          <p className={`${eyebrow} text-primary`}>INTRODUCTION.</p>
+          <p className="mt-6 font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[28px]">
+            AAI is a Marathi word which means "Mother", and Caretaker means a "Guardian" — a word that captures a Mother's Spirit who takes care of the entire universe.
+          </p>
+          <p className="mt-6 text-[17px] leading-relaxed text-muted-foreground">
+            AAI Caretaker is a Non-Government Organization registered under the Societies Registration Act 1860 & Bombay Public Trust Act 1950, whose mandate is to protect and promote Environment, Health & Education. It was established in 2009 and is located at Chembur, Mumbai.
           </p>
           <div className="mt-6 flex gap-2.5">
             <a href="/donate" className={btnPrimary}>Donate</a>
           </div>
-          <p className="mt-7 text-[13px] text-foreground">A mother’s care. A guardian’s purpose.</p>
         </div>
         <figure>
           <img src={hero} alt="Three women talking at a table in a Chembur courtyard" className="aspect-[95/63] w-full rounded-md object-cover" />
@@ -122,7 +121,7 @@ function Index() {
           ))}
         </div>
       </section>
-
+{/*
 <section className={`${wrap} py-16`}>
   <div className="grid items-center gap-10 md:grid-cols-2">
     <div>
@@ -137,7 +136,7 @@ function Index() {
       </p>
     </div>
 
-    {/* Right: Vertical logo marquee */}
+    
     <div className="patron-marquee h-[380px] overflow-hidden">
       <div className="patron-marquee-track">
 
@@ -164,6 +163,65 @@ function Index() {
   </div>
 </section>
 
+
+*/}
+
+
+{/* Patron Recognition Section */}
+<section className={`${wrap} py-20 `}>
+
+  {/* Section Introduction */}
+  <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+    <div>
+      <p className={`${eyebrow} text-primary`}>
+        WITH GRATITUDE.
+      </p>
+
+      <h2 className="mt-5 text-4xl font-semibold leading-[1.15] tracking-[-0.02em] text-primary md:text-[48px]">
+        Our Patrons.
+      </h2>
+
+      <p className="mt-5 max-w-[620px] text-[15px] leading-relaxed text-muted-foreground">
+       A heartfelt thank you to those who make our mission possible.
+      </p>
+    </div>
+  </div>
+  
+{/* Patron Cards */}
+<div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 ">
+
+  {patronLogos.map((patron) => (
+    <article
+      key={patron.name}
+      className="overflow-hidden rounded-md bg-card
+      transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+      
+    >
+      <div className="flex aspect-[330/220] w-full items-center justify-center bg-secondary/30">
+        <img
+          src={patron.image}
+          alt={patron.name}
+          loading="lazy"
+          className="h-full w-full object-contain"
+        />
+      </div>
+
+      <div className="p-6">
+        <h3 className="text-[22px] font-medium text-primary">
+          {patron.name}
+        </h3>
+      </div>
+    </article>
+  ))}
+
+</div>
+
+</section>
+
+
+
+
+
       <section className="bg-forest text-primary-foreground">
         <div className="py-3">
           <Gallery
@@ -178,7 +236,8 @@ function Index() {
         <p className="mt-6 text-[15px] text-muted-foreground">Education, environment and health shape AAI Caretaker’s founding mandate.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {areas.map((a) => (
-            <article key={a.title} className="overflow-hidden rounded-md bg-card">
+            <article key={a.title} className="overflow-hidden rounded-md bg-card
+            transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
               <img src={a.img} alt={a.title} loading="lazy" className="aspect-[330/220] w-full object-cover" />
               <div className="p-6">
                 <h3 className="text-[22px] font-medium text-primary">{a.title}</h3>
