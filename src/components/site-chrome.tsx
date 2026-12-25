@@ -197,32 +197,45 @@ export function SiteHeader() {
               About Us
             </Link>
 
-            <Link
-              to="/programs"
-              onClick={closeMobileMenu}
-              className="rounded-md px-3 py-2.5 text-foreground/80 hover:bg-secondary hover:text-primary"
-              activeProps={{ className: "bg-secondary font-semibold text-primary" }}
-            >
-              Programs / Projects
-            </Link>
+           {/* Mobile Work Dropdown */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setWorkOpen(!workOpen)}
+                aria-expanded={workOpen}
+                className="flex w-full items-center justify-between rounded-md px-3 py-2.5 text-left text-foreground/80 hover:bg-secondary hover:text-primary"
+              >
+                Our Work
+                <span
+                  className={`text-[11px] transition-transform ${
+                    workOpen ? "rotate-180" : ""
+                  }`}
+                >
+                  ▼
+                </span>
+              </button>
 
-            <Link
-              to="/events"
-              onClick={closeMobileMenu}
-              className="rounded-md px-3 py-2.5 text-foreground/80 hover:bg-secondary hover:text-primary"
-              activeProps={{ className: "bg-secondary font-semibold text-primary" }}
-            >
-              Events
-            </Link>
+              {workOpen && (
+                <div className="ml-4 mt-1 flex flex-col border-l-2 border-sage pl-3">
+                  {workLinks.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={closeMobileMenu}
+                      className="rounded-md px-3 py-2.5 text-[14px] text-muted-foreground hover:bg-secondary hover:text-primary"
+                      activeProps={{
+                        className: "font-semibold text-primary",
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
 
-            <Link
-              to="/impact"
-              onClick={closeMobileMenu}
-              className="rounded-md px-3 py-2.5 text-foreground/80 hover:bg-secondary hover:text-primary"
-              activeProps={{ className: "bg-secondary font-semibold text-primary" }}
-            >
-              Impact / Stories
-            </Link>
+
+
 
             {/* Mobile Organisation Dropdown */}
             <div>
