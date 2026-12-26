@@ -61,17 +61,17 @@ function About() {
       <section className={`${wrap} py-16 md:py-[70px]`}>
         <p className={`${eyebrow} text-primary`}>About us</p>
         <h1 className="mt-6 text-5xl font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[52px]">
-          A guardian’s purpose,<br />rooted in Chembur.
+          AAI CARETAKER is located in the Central Suburbs of Mumbai – Chembur.
         </h1>
         <p className="mt-6 text-[17px] leading-relaxed text-muted-foreground">
-          AAI CARETAKER is located in the Central Suburbs of Mumbai – Chembur, on the Eastern part of Mumbai, situated 22 km North East of Churchgate. The NGO is registered under the Societies Registration Act 1860 and registered under the Bombay Public Trust Act 1950.
+          Chembur is located on the Eastern part of Mumbai, situated 22 km North East of Churchgate. The NGO is registered under the Societies Registration Act 1860 and registered under the Bombay Public Trust Act 1950.
         </p>
       </section>
 
       <section className="bg-forest text-primary-foreground">
         <div className={`${wrap} py-16`}>
           <p className={`${eyebrow} text-gold`}>Our aims &amp; objectives</p>
-          <h2 className="mt-5 max-w-[800px] text-3xl font-semibold leading-[1.25] md:text-4xl">
+          <h2 className="mt-5 text-3xl font-semibold leading-[1.25] md:text-4xl">
             Plantation, Computer Education, Community Centres, Medical Assistance, Playgrounds, and Better Civic Facilities.
           </h2>
         </div>
@@ -91,33 +91,6 @@ function About() {
         </section>
 
       </div>
-
-      <section className="bg-forest text-primary-foreground">
-        <div className={`${wrap} py-16`}>
-          <p className={`${eyebrow} text-gold`}>AAI CARETAKER TRUST</p>
-          <dl className="mt-6 grid gap-5 text-[14px] leading-relaxed md:grid-cols-2">
-            {[
-              ["Registration Details", "Reg. No. F 38629 & Reg. No. MAH/ Mum/855/09 GBBSD"],
-              ["Tax registration", "Reg Under 80G & 12AA of the I.T. Act 1961 (Reg No. 42990)"],
-              ["Address", "Room No. B/4, Ashok Nagar, Vasinaka, Chembur, Mumbai - 400 074, Maharashtra, India"],
-              ["Contact", "Office: 022 – 25530537 | Mob: +91-9821624480"],
-            ].map(([k, v]) => (
-              <div key={k}>
-                <dt className="font-semibold text-gold">{k}</dt>
-                <dd className="mt-1 text-primary-foreground/85">{v}</dd>
-              </div>
-            ))}
-            <div>
-              <dt className="font-semibold text-gold">Email</dt>
-              <dd className="mt-1"><a href="mailto:aaicaretaker@gmail.com" className="underline underline-offset-4">aaicaretaker@gmail.com</a></dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-gold">Website</dt>
-              <dd className="mt-1"><a href="https://www.aaicaretaker.in" className="underline underline-offset-4">www.aaicaretaker.in</a></dd>
-            </div>
-          </dl>
-        </div>
-      </section>
 
       <SiteFooter />
     </div>

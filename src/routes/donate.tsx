@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader, SiteFooter, wrap, eyebrow } from "@/components/site-chrome";
+import panImage from "@/assets/donate/pan.jpg";
+import qrImage from "@/assets/donate/qr.png";
 
 export const Route = createFileRoute("/donate")({
   head: () => ({
@@ -68,13 +70,28 @@ function Details({ rows }: { rows: [string, string][] }) {
   );
 }
 
-function ImagePlaceholder({ label, hint }: { label: string; hint: string }) {
+function DocumentImage({
+  src,
+  label,
+  alt,
+  className = "",
+}: {
+  src: string;
+  label: string;
+  alt: string;
+  className?: string;
+}) {
   return (
-    <figure className="mt-6 max-w-[340px] rounded-md border border-border bg-card p-3">
-      <div className="flex aspect-[3/4] items-center justify-center rounded-[3px] bg-secondary px-4 text-center text-[13px] leading-relaxed text-muted-foreground">
-        {hint}
-      </div>
-      <figcaption className="mt-3 text-[13px] text-muted-foreground">{label}</figcaption>
+    <figure className={`mt-6 rounded-md border border-border bg-card p-3 ${className}`}>
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        className="h-auto max-h-[500px] w-full rounded-[3px] object-contain"
+      />
+      <figcaption className="mt-3 text-center text-[13px] text-muted-foreground">
+        {label}
+      </figcaption>
     </figure>
   );
 }
@@ -84,30 +101,35 @@ function Donate() {
     <div className="min-h-screen bg-background text-foreground">
         <SiteHeader />
         <div className={wrap}>
-                <section className="border-t border-border py-14">
+        <section className="border-t border-border py-14">
           <SectionTitle>Bank Account Details for Donations</SectionTitle>
           <DetailCard>
             <h3 className="text-lg font-semibold text-primary">
               THE MUMBAI DISTRICT CENTRAL CO-OP BANK LTD
             </h3>
-            <div className="mt-5">
-              <Details rows={bank} />
-            </div>
-
             <div className="mt-7 border-t border-border pt-6">
-              <p className="text-[14px] font-semibold text-primary">
-                Scan to Pay via UPI (BHIM / GPay / PhonePe / Paytm)
-              </p>
-              <ImagePlaceholder
-                label="UPI QR code"
-                hint="QR code image to come — send the photo of the UPI card and it will be placed here."
+              <div className="text-center">
+                <p className="text-[16px] font-semibold text-primary">
+                  Make a Donation via UPI
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Scan the QR code using BHIM, GPay, PhonePe or Paytm.
+                </p>
+              </div>
+
+              <DocumentImage
+                src={qrImage}
+                label="AAI Caretaker Trust – UPI QR"
+                alt="UPI payment QR code"
+                className="mx-auto max-w-[280px]"
               />
-              <p className="mt-6 text-[14px]">
-                <span className="font-semibold text-foreground">UPI ID: </span>
-                <span className="rounded-[3px] bg-sage px-2 py-1 font-medium text-primary">
+
+              <div className="mt-5 text-center">
+                <span className="text-sm font-semibold text-foreground">UPI ID: </span>
+                <span className="rounded-[3px] bg-sage px-3 py-2 font-medium text-primary">
                   aaicaretaker27@mdcb
                 </span>
-              </p>
+              </div>
             </div>
           </DetailCard>
         </section>
@@ -118,9 +140,11 @@ function Donate() {
             <Details rows={tax} />
           </DetailCard>
           <p className="mt-8 text-[14px] font-semibold text-primary">PAN Card Copy</p>
-          <ImagePlaceholder
-            label="PAN card copy"
-            hint="PAN card image to come — send the scanned PAN card and it will be placed here."
+          <DocumentImage
+            src={panImage}
+            label="AAI Caretaker Trust – PAN Card"
+            alt="AAI Caretaker Trust PAN card"
+            className="max-w-[650px]"
           />
         </section>
 

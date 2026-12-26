@@ -18,7 +18,7 @@ interface Event {
   title: string;
   lead: React.ReactNode;
   listTitle?: string;
-  items?: string[];
+  imageFolder?: string;
   cta?: string;
   ctaLink?: string;
 }
@@ -27,23 +27,42 @@ function Gallery({ items }: { items: string[] }) {
   return (
     <div className="overflow-hidden py-3">
       <div className="flex w-max animate-marquee-right gap-5">
-        {[...items, ...items].map((label, index) => (
+        {items.map((src, index) => (
           <figure
-            key={`${label}-${index}`}
-            className="w-[350px] shrink-0 rounded-md border border-border bg-card p-3"
+            key={`${src}-${index}`}
+            className="w-[280px] shrink-0 overflow-hidden rounded-md border border-border bg-card p-2 md:w-[350px]"
           >
-            <div className="flex aspect-[4/3] items-center justify-center rounded-[3px] bg-secondary px-4 text-center text-[13px] text-muted-foreground">
-              Photo to come
-            </div>
-
-            <figcaption className="mt-3 text-[13px] text-muted-foreground">
-              {label}
-            </figcaption>
+            <img
+              src={src}
+              alt={`Event photograph ${index + 1}`}
+              loading="lazy"
+              className="aspect-[4/3] w-full rounded-[3px] object-cover"
+            />
           </figure>
         ))}
       </div>
     </div>
   );
+}
+
+// Automatically discover all event images
+const eventImageModules = import.meta.glob(
+  "../assets/events/**/*.{png,jpg,jpeg,gif}",
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
+) as Record<string, string>;
+
+// Get all images belonging to a particular event folder
+function getEventImages(folder: string): string[] {
+  return Object.entries(eventImageModules)
+    .filter(([path]) => path.includes(`/events/${folder}/`))
+    .sort(([a], [b]) =>
+      a.localeCompare(b, undefined, { numeric: true }),
+    )
+    .map(([, imageUrl]) => imageUrl);
 }
 
 const events: Event[] = [
@@ -59,7 +78,7 @@ const events: Event[] = [
       </>
     ),
     listTitle: "Related Images:",
-    items: ["Pic 1", "Pic 2", "Pic 3", "Pic 4", "Pic 5", "Pic 6"],
+    imageFolder: "free_computer",
     cta: "View Nashik Computer Center Announcement on Twitter ↗",
     ctaLink: "https://x.com/alexmanisha/status/1514895507487100931",
   },
@@ -98,7 +117,7 @@ const events: Event[] = [
       </>
     ),
     listTitle: "Related Images:",
-    items: ["Pic 1", "Pic 2", "Pic 3", "Pic 4", "Pic 5", "Pic 6"],
+    imageFolder: "mass_distribution",
   },
     {
     tag: " Lockdown Relief Drive",
@@ -126,7 +145,7 @@ const events: Event[] = [
       </>
     ),
     listTitle: "Related Images:",
-    items: ["Pic 1", "Pic 2", "Pic 3", "Pic 4", "Pic 5", "Pic 6"],
+    imageFolder: "social_awareness",
   },
     {
     tag: "Child Safety Drive",
@@ -139,7 +158,7 @@ const events: Event[] = [
       </>
     ),
     listTitle: "Related Images:",
-    items: ["Pic 1", "Pic 2", "Pic 3", "Pic 4", "Pic 5", "Pic 6"],
+    imageFolder: "good_touch",
   },
       {
     tag: "Healthcare Relief",
@@ -151,7 +170,7 @@ const events: Event[] = [
       </>
     ),
     listTitle: "Related Images:",
-    items: ["Pic 1"],
+    imageFolder: "medical_assistance",
   },
         {
     tag: "Technical Project Collaboration",
@@ -163,7 +182,7 @@ const events: Event[] = [
       </>
     ),
     listTitle: "Related Images:",
-    items: ["Pic 1", "Pic 2", "Pic 3", "Pic 4", "Pic 5", "Pic 6"],
+    imageFolder: "bce_live",
   },
           {
     tag: "Annual Sponsorship Drive",
@@ -175,7 +194,7 @@ const events: Event[] = [
       </>
     ),
     listTitle: "Related Images:",
-    items: ["Pic 1", "Pic 2", "Pic 3", "Pic 4", "Pic 5", "Pic 6"],
+    imageFolder: "educational_sponsor",
   },
             {
     tag: "15th August Celebration",
@@ -187,7 +206,7 @@ const events: Event[] = [
       </>
     ),
     listTitle: "Related Images:",
-    items: ["Pic 1", "Pic 2", "Pic 3", "Pic 4", "Pic 5", "Pic 6"],
+    imageFolder: "bag_distribution",
   },
               {
     tag: "Community Welfare Drive",
@@ -199,7 +218,7 @@ const events: Event[] = [
       </>
     ),
     listTitle: "Related Images:",
-    items: ["Pic 1", "Pic 2", "Pic 3", "Pic 4", "Pic 5", "Pic 6"],
+    imageFolder: "blood_donation",
   },
 ];
 
@@ -224,28 +243,32 @@ function Events() {
                         <span className={`${eyebrow} inline-block rounded-full bg-sage px-3 py-1 text-[12px] text-primary`}>{p.tag}</span>
                         <h2 className="mt-5 text-2xl font-semibold leading-[1.25] text-primary md:text-[28px]">{p.title}</h2>
                         <p className="mt-5 text-[16px] font-medium leading-relaxed text-foreground">{p.lead}</p>
-                        {/* Gallery - render only when images are available */}
-                        {p.items && p.items.length > 0 && (
-                        <div className="mt-7">
+                        {/* Automatically loaded event gallery */}
+                        {p.imageFolder && getEventImages(p.imageFolder).length > 0 && (
+                          <div className="mt-7">
                             <h3 className="text-[16px] font-semibold text-foreground">
-                            {p.listTitle || "Related Images"}
+                              {p.listTitle || "Related Images"}
                             </h3>
 
-                            <Gallery items={p.items} />
-                        </div>
+                            <section className="mt-3 text-primary-foreground">
+                              <div className="py-3">
+                                <Gallery items={getEventImages(p.imageFolder)} />
+                              </div>
+                            </section>
+                          </div>
                         )}
 
-                        {/* CTA - render whenever CTA text and link are available */}
+                        {/* Event CTA */}
                         {p.cta && p.ctaLink && (
-                        <a
+                          <a
                             href={p.ctaLink}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="mt-5 inline-flex items-center rounded-[3px] bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
-                        >
+                          >
                             {p.cta}
-                        </a>
-                        )}     
+                          </a>
+                        )}    
                         </article>
                         ))}
                 </div>

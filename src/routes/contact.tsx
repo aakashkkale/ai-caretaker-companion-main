@@ -136,41 +136,33 @@ function Contact() {
             society.
           </p>
         </section>
-
-        <section className="border-t border-border py-14">
-          <SectionTitle>Send us a message</SectionTitle>
-          <ContactForm />
-        </section>
-
-        <section className="border-t border-border pt-14 pb-20">
-          <DetailCard>
-            <h3 className="text-lg font-semibold text-primary">AAI CARETAKER TRUST</h3>
-            <div className="mt-5">
-              <Details rows={trust} />
-              <div className="mt-4 text-[14px] leading-relaxed">
-                <span className="font-semibold text-foreground">Contact: </span>
-                <span className="text-foreground/85">Office: 022 – 25530537 | Mob: +91-9821624480 | Email: </span>
-                <a
-                  href="mailto:aaicaretaker@gmail.com"
-                  className="font-medium text-primary underline underline-offset-4"
-                >
-                  aaicaretaker@gmail.com
-                </a>
-              </div>
-              <div className="mt-4 text-[14px] leading-relaxed">
-                <span className="font-semibold text-foreground">Website: </span>
-                <a
-                  href="https://www.aaicaretaker.in"
-                  className="font-medium text-primary underline underline-offset-4"
-                >
-                  www.aaicaretaker.in
-                </a>
-              </div>
-            </div>
-          </DetailCard>
-        </section>
       </div>
-
+       <section className="bg-forest text-primary-foreground">
+        <div className={`${wrap} py-16`}>
+          <p className={`${eyebrow} text-gold`}>AAI CARETAKER TRUST</p>
+          <dl className="mt-6 grid gap-5 text-[14px] leading-relaxed md:grid-cols-2">
+            {[
+              ["Registration Details", "Reg. No. F 38629 & Reg. No. MAH/ Mum/855/09 GBBSD"],
+              ["Tax registration", "Reg Under 80G & 12AA of the I.T. Act 1961 (Reg No. 42990)"],
+              ["Address", "Room No. B/4, Ashok Nagar, Vasinaka, Chembur, Mumbai - 400 074, Maharashtra, India"],
+              ["Contact", "Office: 022 – 25530537 | Mob: +91-9821624480"],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt className="font-semibold text-gold">{k}</dt>
+                <dd className="mt-1 text-primary-foreground/85">{v}</dd>
+              </div>
+            ))}
+            <div>
+              <dt className="font-semibold text-gold">Email</dt>
+              <dd className="mt-1"><a href="mailto:aaicaretaker@gmail.com" className="underline underline-offset-4">aaicaretaker@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-gold">Website</dt>
+              <dd className="mt-1"><a href="https://www.aaicaretaker.in" className="underline underline-offset-4">www.aaicaretaker.in</a></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
       <SiteFooter />
     </div>
   );
