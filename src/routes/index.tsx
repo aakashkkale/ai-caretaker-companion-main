@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Analytics } from "@vercel/analytics/react";
 
 import hero from "@/assets/hero.jpg";
+import main from "@/assets/main.jpg";
 import plantation from "@/assets/index/objectives/Plantation.jpg";
 import medical1 from "@/assets/index/objectives/Medical1.jpg";
 import comp from "@/assets/index/objectives/Compedu.jpg";
@@ -487,11 +488,10 @@ function Index() {
         <div className="pt-6">
           <p className={`${eyebrow} text-primary`}>INTRODUCTION.</p>
 
-          <p className="mt-6 font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[30.5px]">
+          <h1 className="mt-6 font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[30.5px]">
             AAI is a Marathi word which means "Mother", and Caretaker means a
-            "Guardian" — a word that captures a Mother's Spirit who takes care
-            of the entire universe.
-          </p>
+            "Guardian".
+          </h1>
 
           <p className="mt-6 text-[17px] leading-relaxed text-muted-foreground">
             AAI Caretaker is a Non-Government Organization registered under the
@@ -510,12 +510,12 @@ function Index() {
 
         <figure>
           <img
-            src={hero}
+            src={main}
             alt="Three women talking at a table in a Chembur courtyard"
             className="aspect-[95/63] w-full rounded-md object-cover"
           />
           <figcaption className="mt-4 text-[13px] text-muted-foreground">
-            The spirit of care, shared. Illustrative photograph.
+            The spirit of care, shared.
           </figcaption>
         </figure>
       </section>
