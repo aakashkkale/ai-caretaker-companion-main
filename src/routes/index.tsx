@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { Analytics } from "@vercel/analytics/react";
 
 import hero from "@/assets/hero.jpg";
-import main from "@/assets/main.jpg";
+import main from "@/assets/main.png";
 import plantation from "@/assets/index/objectives/Plantation.jpg";
 import medical1 from "@/assets/index/objectives/Medical1.jpg";
 import comp from "@/assets/index/objectives/Compedu.jpg";
@@ -525,14 +525,14 @@ function Index() {
         <div className={`${wrap} grid gap-8 py-5 sm:grid-cols-3`}>
           {[
             ["Since 2009", "Established in Mumbai"],
-            ["Multiple focus areas", "Education, environment, health"],
+            ["Multiple focus areas", "Education, environment, healthcare, and community development."],
             ["Chembur, Mumbai", "Rooted in the community"],
           ].map(([title, description]) => (
             <div key={title}>
-              <div className="font-display text-2xl font-semibold text-primary">
+              <div className="font-display text-center text-2xl font-semibold text-primary">
                 {title}
               </div>
-              <div className="mt-2 text-[13px] text-muted-foreground">
+              <div className="mt-2 text-[13px] text-center text-muted-foreground">
                 {description}
               </div>
             </div>

@@ -59,7 +59,7 @@ function About() {
       <SiteHeader />
 
       <section className={`${wrap} py-16 md:py-[70px]`}>
-        <p className={`${eyebrow} text-primary`}>About us</p>
+        <p className={`${eyebrow} text-primary`}>About us.</p>
         <h1 className="mt-6 text-5xl font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[52px]">
           AAI CARETAKER is located in the Central Suburbs of Mumbai – Chembur.
         </h1>
@@ -79,7 +79,7 @@ function About() {
 
       <div className={wrap}>
         <section className="py-16">
-          <p className={`${eyebrow} text-primary`}>Key focus areas</p>
+          <p className={`${eyebrow} text-primary`}>Key focus areas.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
             {focus.map(([t, d], i) => (
               <article key={t} className={`rounded-md border border-border bg-card p-6 ${i === 0 ? "md:col-span-2" : ""}`}>

@@ -105,7 +105,7 @@ function Impact() {
         <div className="min-h-screen bg-background text-foreground">
             <SiteHeader />
         <div className={wrap}>
-        <Section tag="22 April 2010" title="AAI CARETAKER Celebrates 1st Anniversary.">
+        <Section tag="22 April 2010." title="AAI CARETAKER Celebrates 1st Anniversary.">
           <div className="mt-6  space-y-4 text-[15px] leading-relaxed text-muted-foreground">
             <p>On 22nd April 2010, AAI CARETAKER completed an eventful first year. On this day in 2009, AAI CARETAKER was born and registered under the Societies Registration Act 1860.</p>
             <p>We thank all our Trustees, Members, Networking Partners, Well Wishers, and seniors without whom it would not have been possible to elevate to this height. We are proud of our journey and impact for the welfare of society, and we look forward to continuing our mission for years to come.</p>
@@ -139,7 +139,7 @@ function Impact() {
           ]}
         />
         </Section>
-        <Section tag="11 February 2014" title="Reliance Employee Volunteering Day.">
+        <Section tag="11 February 2014." title="Reliance Employee Volunteering Day.">
             <p className="mt-6  text-[15px] leading-relaxed text-muted-foreground">On Tuesday, February 11, 2014, Reliance Companies celebrated Employee Volunteering Day at Hermitage, Dhirubhai Ambani Knowledge City. On that occasion, Reliance cherished AAI CARETAKER (NGO) as a community partner.</p>
             <Gallery
               items={[
@@ -150,7 +150,7 @@ function Impact() {
               ]}
             />
         </Section>
-        <Section tag="3 September 2015" title="Safer Road Safer India Initiative.">
+        <Section tag="3 September 2015." title="Safer Road Safer India Initiative.">
             <p className="mt-6  text-[15px] leading-relaxed text-muted-foreground">Thanks to Mr. Scott Ganske, Miss Deepa Shanker &amp; Mr. Vinki Sir for conducting the Safer Road Safer India classroom session on 3rd Sept 2015. We are proud to join this initiative representing AAI CARETAKER (NGO), Chembur, Mumbai.</p>
             <Gallery
             items={[
@@ -161,7 +161,7 @@ function Impact() {
             ]}
           />
         </Section>
-                <Section tag="Case studies" title="Medical & Educational Help Case Studies.">
+                <Section tag="Case studies." title="Medical & Educational Help Case Studies.">
           <p className="mt-6  text-[15px] leading-relaxed text-muted-foreground">AAI CARETAKER actively responds to direct appeals and request letters from families in need of urgent medical treatment and educational support:</p>
           <ul className="mt-6 grid gap-3 md:grid-cols-3">
             {cases.map(([t, n]) => (

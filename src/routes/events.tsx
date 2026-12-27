@@ -230,7 +230,7 @@ function Events() {
             <SiteHeader />
 
                 <section className={`${wrap} py-16 md:py-[70px]`}>
-                    <p className={`${eyebrow} text-primary`}>EVENTS AND ACTIVITYS</p>
+                    <p className={`${eyebrow} text-primary`}>EVENTS AND ACTIVITYS.</p>
                     <h1 className="mt-6 text-5xl font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[52px]">Events.</h1>
                     <p className="mt-6 max-w-[720px] text-[17px] leading-relaxed text-muted-foreground">
                     Events and activites conducted by AAI Caretaker NGO.

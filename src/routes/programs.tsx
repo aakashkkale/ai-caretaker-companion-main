@@ -86,7 +86,7 @@ function Programs() {
       <SiteHeader />
 
       <section className={`${wrap} py-16 md:py-[70px]`}>
-        <p className={`${eyebrow} text-primary`}>PROGRAMS AND PROJECTS</p>
+        <p className={`${eyebrow} text-primary`}>PROGRAMS AND PROJECTS.</p>
         <h1 className="mt-6 text-5xl font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[52px]">Programs.</h1>
         <p className="mt-6 max-w-[720px] text-[17px] leading-relaxed text-muted-foreground">
           Key upcoming social welfare initiatives and CSR partnerships by AAI Caretaker NGO.

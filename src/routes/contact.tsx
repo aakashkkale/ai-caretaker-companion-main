@@ -96,7 +96,7 @@ function Contact() {
       <SiteHeader />
 
       <section className={`${wrap} py-16 md:py-[70px]`}>
-        <p className={`${eyebrow} text-primary`}>Contact us</p>
+        <p className={`${eyebrow} text-primary`}>Contact us.</p>
         <h1 className="mt-6 text-5xl font-semibold leading-[1.1] tracking-[-0.02em] text-primary md:text-[52px]">
           Contact us &amp; appeal.
         </h1>
@@ -108,7 +108,7 @@ function Contact() {
 
       <div className={wrap}>
         <section className="border-t border-border py-14">
-          <SectionTitle>Appeal for Support</SectionTitle>
+          <SectionTitle>Appeal for Support.</SectionTitle>
           <div className="mt-6  space-y-5 text-[15px] leading-relaxed text-muted-foreground">
             <p>
               The AAI CARETAKER is committed to continuing its work with dedication and ever-greater
@@ -127,7 +127,7 @@ function Contact() {
         </section>
 
         <section className="border-t border-border py-14">
-          <SectionTitle>Epilogue</SectionTitle>
+          <SectionTitle>Epilogue.</SectionTitle>
           <p className="mt-6  text-[15px] leading-relaxed text-muted-foreground">
             AAI CARETAKER gratefully acknowledges the help received from all segments of society.
             The help has been in the form of economic support, technical assistance, and advice from

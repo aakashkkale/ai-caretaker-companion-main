@@ -102,7 +102,7 @@ function Donate() {
         <SiteHeader />
         <div className={wrap}>
         <section className="border-t border-border py-14">
-          <SectionTitle>Bank Account Details for Donations</SectionTitle>
+          <SectionTitle>Bank Account Details for Donations.</SectionTitle>
           <DetailCard>
             <h3 className="text-lg font-semibold text-primary">
               THE MUMBAI DISTRICT CENTRAL CO-OP BANK LTD
@@ -135,7 +135,7 @@ function Donate() {
         </section>
     
         <section className="border-t border-border py-14">
-          <SectionTitle>PAN &amp; Tax Registration Details</SectionTitle>
+          <SectionTitle>PAN &amp; Tax Registration Details.</SectionTitle>
           <DetailCard>
             <Details rows={tax} />
           </DetailCard>

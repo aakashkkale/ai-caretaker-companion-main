@@ -333,7 +333,7 @@ function Donors() {
       {/* Page Introduction */}
       <section className={`${wrap} py-16 md:py-[70px]`}>
         <p className={`${eyebrow} text-primary`}>
-          OUR SUPPORTERS
+          OUR SUPPORTERS.
         </p>
 
         <h1 className="mt-6 text-5xl font-semibold text-primary md:text-[52px]">
